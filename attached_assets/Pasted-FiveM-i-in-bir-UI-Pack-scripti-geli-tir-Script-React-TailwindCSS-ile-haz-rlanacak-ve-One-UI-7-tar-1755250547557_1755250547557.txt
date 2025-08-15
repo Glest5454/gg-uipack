@@ -1,0 +1,105 @@
+FiveM için bir UI Pack scripti geliştir. Script React + TailwindCSS ile hazırlanacak ve One UI 7 tarzında şık, modern ve kullanıcı dostu bir tasarıma sahip olacak.
+
+Script içinde şu UI bileşenleri olacak:
+
+Context Menu
+
+Notification
+
+Text UI
+
+Progressbar
+
+Alert Dialog
+
+Her bileşen client ve server tarafında kullanım için eventlere sahip olacak. Event örnekleri: TriggerEvent('gg-uipack:Notify', title, text, color, type)
+TriggerEvent('gg-uipack:Context', options, callback)
+TriggerEvent('gg-uipack:TextUI', text, position)
+TriggerEvent('gg-uipack:Progress', label, duration, color)
+TriggerEvent('gg-uipack:Alert', title, message, buttons, callback)
+
+Ayrıca exports olarak da kullanılabilecek:
+exports['gg-uipack']:Notify(...)
+exports['gg-uipack']:Context(...)
+exports['gg-uipack']:TextUI(...)
+exports['gg-uipack']:Progress(...)
+exports['gg-uipack']:Alert(...)
+
+Notification Özellikleri:
+
+Tipler: success, error, info
+
+Özelleştirilebilir renkler, ikonlar, animasyonlar
+
+TailwindCSS animasyon desteği
+
+Context Menu Özellikleri:
+
+Özelleştirilebilir menü seçenekleri ve ikonlar
+
+Menü ekran pozisyonu değiştirilebilir
+
+/settings Komutu:
+
+Kullanıcı Notification ve Context Menu konumunu değiştirebilecek
+
+Pozisyon bilgisi oyuncuya özel kaydedilecek (local storage veya KVP)
+
+Text UI Özellikleri:
+
+Konum ve rengi ayarlanabilir
+
+Progressbar Özellikleri:
+
+Süre, renk ve animasyon özelleştirilebilir
+
+Animasyon süresince UI açık kalır
+
+Alert Dialog Özellikleri:
+
+Başlık, açıklama, butonlar ("Evet", "Hayır" vb.)
+
+Callback ile sonucu client’a döner
+
+Tasarım Detayları:
+
+One UI 7 tarzı, yuvarlatılmış köşeler, yumuşak gölgeler, pastel renkler
+
+Animasyonlarda cubic-bezier easing
+
+Responsive yapı (farklı çözünürlüklere uyum)
+
+FPS dostu çalışmalı
+
+Dosya Yapısı:
+html/
+context.js
+notify.js
+textui.js
+progressbar.js
+alert.js
+client/
+client.lua
+server/
+server.lua
+fxmanifest.lua
+
+FiveM ile Uyum:
+
+React uygulaması FiveM NUI ile uyumlu olacak
+
+Client → NUI → Client veri akışı sağlanacak
+
+TailwindCSS production build (purge aktif)
+
+Tamamlanmış proje FiveM’e atıldığında çalışmaya hazır olacak
+
+İstenen:
+
+Tüm UI’lar event ve export ile kontrol edilebilmeli
+
+One UI 7 tarzında profesyonel görünüm
+
+/settings komutuyla pozisyon özelleştirme
+
+FiveM’de çalışmaya hazır tam proje kodu
