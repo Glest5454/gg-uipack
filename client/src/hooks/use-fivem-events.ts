@@ -3,6 +3,7 @@ import type {
   NotificationOptions, 
   ContextMenuOptions, 
   TextUIOptions, 
+  ThreeDTextUIOptions,
   ProgressOptions, 
   AlertOptions 
 } from '@/types/fivem';
@@ -42,6 +43,10 @@ export function useFiveMEvents() {
       addEventListener('fivem:textui', callback),
     onTextUIHide: (callback: () => void) => 
       addEventListener('fivem:textui:hide', callback),
+    onThreeDTextUI: (callback: (data: ThreeDTextUIOptions) => void) => 
+      addEventListener('fivem:3dtextui', callback),
+    onThreeDTextUIHide: (callback: () => void) => 
+      addEventListener('fivem:3dtextui:hide', callback),
     onProgress: (callback: (data: ProgressOptions) => void) => 
       addEventListener('fivem:progress', callback),
     onAlert: (callback: (data: { title: string; message: string; buttons: string[]; callback?: Function }) => void) => 

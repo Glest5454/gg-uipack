@@ -2,6 +2,7 @@ import type {
   NotificationOptions, 
   ContextMenuOptions, 
   TextUIOptions, 
+  ThreeDTextUIOptions,
   ProgressOptions, 
   AlertOptions 
 } from '@/types/fivem';
@@ -23,6 +24,9 @@ class FiveMEventSystem {
         Notify: this.notify.bind(this),
         Context: this.context.bind(this),
         TextUI: this.textUI.bind(this),
+        HideTextUI: this.hideTextUI.bind(this),
+        ThreeDTextUI: this.threeDTextUI.bind(this),
+        HideThreeDTextUI: this.hideThreeDTextUI.bind(this),
         Progress: this.progress.bind(this),
         Alert: this.alert.bind(this),
       };
@@ -42,14 +46,20 @@ class FiveMEventSystem {
       case 'gg-uipack:TextUI':
         this.textUI(data.text, data.position);
         break;
+      case 'gg-uipack:HideTextUI':
+        this.hideTextUI();
+        break;
+      case 'gg-uipack:ThreeDTextUI':
+        this.threeDTextUI(data);
+        break;
+      case 'gg-uipack:HideThreeDTextUI':
+        this.hideThreeDTextUI();
+        break;
       case 'gg-uipack:Progress':
         this.progress(data.label, data.duration, data.color);
         break;
       case 'gg-uipack:Alert':
         this.alert(data.title, data.message, data.buttons, callback ? this.createCallback(callback) : undefined);
-        break;
-      case 'gg-uipack:HideTextUI':
-        this.hideTextUI();
         break;
     }
   }
@@ -90,6 +100,18 @@ class FiveMEventSystem {
 
   hideTextUI() {
     const event = new CustomEvent('fivem:textui:hide');
+    window.dispatchEvent(event);
+  }
+
+  threeDTextUI(data: ThreeDTextUIOptions) {
+    const event = new CustomEvent('fivem:3dtextui', {
+      detail: data
+    });
+    window.dispatchEvent(event);
+  }
+
+  hideThreeDTextUI() {
+    const event = new CustomEvent('fivem:3dtextui:hide');
     window.dispatchEvent(event);
   }
 

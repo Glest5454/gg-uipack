@@ -22,6 +22,14 @@ export interface TextUIOptions {
   color?: string;
 }
 
+export interface ThreeDTextUIOptions {
+  text: string;
+  key: string;
+  position?: 'top-center' | 'center' | 'bottom-center' | 'center-right' | 'center-left';
+  color?: string;
+  style?: 'default' | 'minimal' | 'modern' | 'gaming' | 'circular';
+}
+
 export interface ProgressOptions {
   label: string;
   duration: number;

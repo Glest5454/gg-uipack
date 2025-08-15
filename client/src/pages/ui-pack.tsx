@@ -13,6 +13,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { NotificationSystem } from '@/components/fivem/NotificationSystem';
 import { ContextMenu } from '@/components/fivem/ContextMenu';
 import { TextUI } from '@/components/fivem/TextUI';
+import { ThreeDTextUI } from '@/components/fivem/3DTextUI';
 import { ProgressBar } from '@/components/fivem/ProgressBar';
 import { AlertDialog } from '@/components/fivem/AlertDialog';
 import { SettingsDialog } from '@/components/fivem/SettingsDialog';
@@ -102,6 +103,18 @@ export default function UIPackPage() {
         () => {}
       );
     }
+  };
+
+  const show3DTextUIDemo = () => {
+    // Simulate 3D TextUI interaction for web testing
+    // In FiveM, this would be triggered by proximity to 3D coordinates
+    fiveMEvents.threeDTextUI({
+      text: 'Press E to interact with this object',
+      key: 'E',
+      position: 'bottom-center',
+      color: '#00ff00',
+      style: 'gaming'
+    });
   };
 
   return (
@@ -289,6 +302,32 @@ export default function UIPackPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* 3d text ui */}
+              <Card className="bg-surface">
+                <CardContent className="p-4">
+                  <h3 className="font-semibold text-surface-foreground mb-3 flex items-center">
+                    <Sparkles className="text-primary mr-2 h-5 w-5" />
+                    3D Text UI
+                  </h3>
+                  <div className="space-y-2">
+                    <button
+                      onClick={show3DTextUIDemo}
+                      className="w-full bg-secondary text-secondary-foreground py-2 px-4 rounded-xl hover:bg-secondary/90 transition-all duration-300 hover:scale-105"
+                      data-testid="button-3d-text-ui-show"
+                    >
+                      Show 3D Text UI
+                    </button>
+                    <button
+                      onClick={() => fiveMEvents.hideThreeDTextUI()}
+                      className="w-full bg-muted text-muted-foreground py-2 px-4 rounded-xl hover:bg-muted/80 transition-all duration-300 hover:scale-105"
+                      data-testid="button-3d-text-ui-hide"
+                    >
+                      Hide 3D Text UI
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </CardContent>
         </Card>
@@ -354,6 +393,7 @@ exports['gg-uipack']:Alert('Title', 'Message', buttons, callback)`}</code>
       <NotificationSystem settings={settings} />
       <ContextMenu settings={settings} />
       <TextUI settings={settings} />
+      <ThreeDTextUI settings={settings} />
       <ProgressBar settings={settings} />
       <AlertDialog />
       <SettingsDialog
