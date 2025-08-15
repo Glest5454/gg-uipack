@@ -56,13 +56,21 @@ export function TextUI({ settings }: TextUIProps) {
   return (
     <div
       className={cn(
-        'fixed z-40 bg-black/80 text-white px-6 py-3 rounded-2xl shadow-oneui backdrop-blur-sm border border-white/20 animate-fade-in',
+        'fixed z-40 bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg animate-fade-in',
         getPositionClass(textUI.position)
       )}
       data-testid="text-ui"
     >
-      <div className="font-medium" data-testid="text-ui-content">
-        {textUI.text}
+      <div className="flex items-center space-x-3 px-4 py-3" data-testid="text-ui-content">
+        {/* Key indicator */}
+        <div className="flex-shrink-0 w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center border border-white/10">
+          <span className="text-white font-bold text-sm">E</span>
+        </div>
+        
+        {/* Text content */}
+        <div className="text-white/90 font-medium text-sm">
+          {textUI.text}
+        </div>
       </div>
     </div>
   );

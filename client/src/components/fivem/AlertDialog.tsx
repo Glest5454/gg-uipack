@@ -78,15 +78,15 @@ export function AlertDialog() {
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
       data-testid="alert-overlay"
     >
-      <div className="bg-card rounded-3xl shadow-oneui max-w-md w-full p-6 animate-scale-in">
+      <div className="bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-md w-full p-6 animate-scale-in">
         <div className="text-center mb-6">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center bg-primary/10">
-            <AlertTriangle className="text-primary text-2xl h-8 w-8" />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center bg-white/10">
+            <AlertTriangle className="text-white text-2xl h-8 w-8" />
           </div>
-          <h3 className="text-xl font-semibold text-card-foreground mb-2" data-testid="alert-title">
+          <h3 className="text-xl font-semibold text-white mb-2" data-testid="alert-title">
             {alert.title}
           </h3>
-          <p className="text-muted-foreground" data-testid="alert-message">
+          <p className="text-white/70" data-testid="alert-message">
             {alert.message}
           </p>
         </div>
@@ -96,8 +96,10 @@ export function AlertDialog() {
               key={index}
               onClick={() => handleButtonClick(index)}
               className={cn(
-                'py-2 px-6 rounded-xl transition-all duration-300 hover:scale-105 flex-1',
-                getButtonClass(index, alert.buttons.length)
+                'py-3 px-6 rounded-xl transition-all duration-300 hover:scale-105 flex-1 font-medium',
+                index === 0 
+                  ? 'bg-white/20 hover:bg-white/30 text-white border border-white/10'
+                  : 'bg-primary hover:bg-primary/90 text-white'
               )}
               data-testid={`alert-button-${index}`}
             >

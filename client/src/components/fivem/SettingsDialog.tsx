@@ -49,10 +49,10 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
 
   const getPositionButtonClass = (currentPos: string, buttonPos: string) => {
     return cn(
-      'bg-card border-2 py-3 px-4 rounded-xl transition-all duration-300 text-sm',
+      'border-2 py-3 px-4 rounded-xl transition-all duration-300 text-sm font-medium',
       currentPos === buttonPos
-        ? 'border-primary bg-primary/10'
-        : 'border-border hover:border-primary'
+        ? 'border-primary bg-primary/20 text-white'
+        : 'border-white/20 bg-white/5 text-white/80 hover:border-primary hover:bg-white/10'
     );
   };
 
@@ -63,25 +63,25 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
       data-testid="settings-overlay"
     >
-      <div className="bg-card rounded-3xl shadow-oneui max-w-2xl w-full p-6 animate-scale-in max-h-[80vh] overflow-y-auto">
+      <div className="bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-2xl w-full p-6 animate-scale-in max-h-[80vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-2xl font-semibold text-card-foreground flex items-center">
+          <h3 className="text-2xl font-semibold text-white flex items-center">
             <SettingsIcon className="text-primary mr-3 h-6 w-6" />
             Settings
           </h3>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground text-2xl"
+            className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition text-white"
             data-testid="settings-close"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="space-y-6">
           {/* Notification Settings */}
-          <div className="bg-surface rounded-2xl p-4">
-            <h4 className="font-semibold text-surface-foreground mb-4 flex items-center">
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Bell className="text-primary mr-2 h-5 w-5" />
               Notification Position
             </h4>
@@ -118,8 +118,8 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
           </div>
 
           {/* Text UI Settings */}
-          <div className="bg-surface rounded-2xl p-4">
-            <h4 className="font-semibold text-surface-foreground mb-4 flex items-center">
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Type className="text-primary mr-2 h-5 w-5" />
               Text UI Position
             </h4>
@@ -149,13 +149,13 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
           </div>
 
           {/* Animation Settings */}
-          <div className="bg-surface rounded-2xl p-4">
-            <h4 className="font-semibold text-surface-foreground mb-4 flex items-center">
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
               <Sparkles className="text-primary mr-2 h-5 w-5" />
               Animation Speed
             </h4>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-muted-foreground">Slow</span>
+              <span className="text-sm text-white/60">Slow</span>
               <input
                 type="range"
                 min="0.1"
@@ -163,10 +163,10 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
                 step="0.1"
                 value={localSettings.animationSpeed}
                 onChange={(e) => setLocalSettings(prev => ({ ...prev, animationSpeed: parseFloat(e.target.value) }))}
-                className="flex-1 h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                className="flex-1 h-2 bg-white/20 rounded-lg appearance-none cursor-pointer slider"
                 data-testid="animation-speed-slider"
               />
-              <span className="text-sm text-muted-foreground">Fast</span>
+              <span className="text-sm text-white/60">Fast</span>
             </div>
           </div>
         </div>
@@ -174,14 +174,14 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
         <div className="flex justify-end space-x-3 mt-8">
           <button
             onClick={handleReset}
-            className="bg-muted hover:bg-muted/80 text-muted-foreground py-2 px-6 rounded-xl transition-all duration-300"
+            className="bg-white/10 hover:bg-white/20 text-white border border-white/20 py-2 px-6 rounded-xl transition-all duration-300 font-medium"
             data-testid="settings-reset"
           >
             Reset
           </button>
           <button
             onClick={handleSave}
-            className="bg-primary text-primary-foreground py-2 px-6 rounded-xl hover:bg-primary/90 transition-all duration-300"
+            className="bg-primary text-primary-foreground py-2 px-6 rounded-xl hover:bg-primary/90 transition-all duration-300 font-medium"
             data-testid="settings-save"
           >
             Save Settings

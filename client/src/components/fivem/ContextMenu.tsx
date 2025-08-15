@@ -88,7 +88,7 @@ export function ContextMenu() {
   return (
     <div
       ref={menuRef}
-      className="fixed z-50 bg-card rounded-2xl shadow-oneui min-w-48 py-2 glass-effect animate-scale-in"
+      className="fixed z-50 bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg min-w-48 py-2 animate-scale-in"
       style={{
         left: '50%',
         top: '50%',
@@ -101,11 +101,13 @@ export function ContextMenu() {
           <div
             key={index}
             onClick={() => handleItemClick(item, index)}
-            className="flex items-center px-4 py-3 hover:bg-accent cursor-pointer transition-all duration-200 hover:scale-105"
+            className="flex items-center px-4 py-3 hover:bg-white/10 cursor-pointer transition-all duration-200 hover:scale-105 mx-2 rounded-xl"
             data-testid={`context-item-${index}`}
           >
-            {getIcon(item.icon)}
-            <span className="text-card-foreground ml-3">{item.label}</span>
+            <div className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center mr-3">
+              {getIcon(item.icon)}
+            </div>
+            <span className="text-white font-medium">{item.label}</span>
           </div>
         ))}
       </div>
