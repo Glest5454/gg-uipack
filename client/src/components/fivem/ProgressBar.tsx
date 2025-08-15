@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { useFiveMEvents } from '@/hooks/use-fivem-events';
-import type { ProgressOptions } from '@/types/fivem';
+import type { ProgressOptions, UISettings } from '@/types/fivem';
 
-export function ProgressBar() {
+interface ProgressBarProps {
+  settings: UISettings;
+}
+
+export function ProgressBar({ settings }: ProgressBarProps) {
   const [progress, setProgress] = useState<{
     visible: boolean;
     label: string;

@@ -84,6 +84,13 @@ export function TextUI({ settings }: TextUIProps) {
           key: 'w-8 h-8 text-sm bg-cyan-400/20 border border-cyan-400/40 text-cyan-300',
           separator: 'w-px h-6 bg-cyan-400/40'
         };
+      case 'circular':
+        return {
+          container: 'rounded-full border border-white/20 shadow-xl',
+          content: 'px-6 py-2 text-sm',
+          key: 'w-8 h-8 text-sm bg-white/20 rounded-full border border-white/30',
+          separator: 'w-px h-4 bg-white/30'
+        };
       default:
         return {
           container: 'rounded-3xl border border-white/10 shadow-lg',

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Car, User, Package, Settings as SettingsIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFiveMEvents } from '@/hooks/use-fivem-events';
-import type { ContextMenuOptions, ContextMenuItem } from '@/types/fivem';
+import type { ContextMenuOptions, ContextMenuItem, UISettings } from '@/types/fivem';
 
 interface ContextMenuState {
   visible: boolean;
@@ -12,7 +12,11 @@ interface ContextMenuState {
   callback?: Function;
 }
 
-export function ContextMenu() {
+interface ContextMenuProps {
+  settings: UISettings;
+}
+
+export function ContextMenu({ settings }: ContextMenuProps) {
   const [menu, setMenu] = useState<ContextMenuState>({
     visible: false,
     x: 0,
@@ -83,12 +87,28 @@ export function ContextMenu() {
     }
   };
 
+  const getContextMenuStyle = () => {
+    const baseClasses = "fixed z-50 shadow-lg min-w-48 py-2 animate-scale-in";
+    const backgroundClass = settings.contextMenuBackground === 'transparent' 
+      ? 'bg-black/40 backdrop-blur-sm' 
+      : 'bg-black/70 backdrop-blur-lg';
+    
+    switch (settings.contextMenuStyle) {
+      case 'minimal':
+        return `${baseClasses} ${backgroundClass} border-none rounded-xl`;
+      case 'rounded':
+        return `${baseClasses} ${backgroundClass} border border-white/20 rounded-full`;
+      default:
+        return `${baseClasses} ${backgroundClass} border border-white/10 rounded-3xl`;
+    }
+  };
+
   if (!menu.visible) return null;
 
   return (
     <div
       ref={menuRef}
-      className="fixed z-50 bg-black/60 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg min-w-48 py-2 animate-scale-in"
+      className={getContextMenuStyle()}
       style={{
         left: '50%',
         top: '50%',

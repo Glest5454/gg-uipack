@@ -28,6 +28,8 @@ export default function UIPackPage() {
     progressBarStyle: 'horizontal',
     textUIBackground: 'semi-transparent',
     textUIStyle: 'default',
+    contextMenuStyle: 'default',
+    contextMenuBackground: 'default',
   });
   const [showSettings, setShowSettings] = useState(false);
 
@@ -350,9 +352,9 @@ exports['gg-uipack']:Alert('Title', 'Message', buttons, callback)`}</code>
 
       {/* UI Components */}
       <NotificationSystem settings={settings} />
-      <ContextMenu />
+      <ContextMenu settings={settings} />
       <TextUI settings={settings} />
-      <ProgressBar />
+      <ProgressBar settings={settings} />
       <AlertDialog />
       <SettingsDialog
         isOpen={showSettings}

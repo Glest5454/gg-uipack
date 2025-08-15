@@ -114,11 +114,11 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
     if (!settings.notificationGradientBg) return '';
     switch (type) {
       case 'success':
-        return 'bg-gradient-to-r from-green-900/20 to-black/70';
+        return 'bg-gradient-to-r from-green-900/40 to-black/80';
       case 'error':
-        return 'bg-gradient-to-r from-red-900/20 to-black/70';
+        return 'bg-gradient-to-r from-red-900/40 to-black/80';
       case 'info':
-        return 'bg-gradient-to-r from-blue-900/20 to-black/70';
+        return 'bg-gradient-to-r from-blue-900/40 to-black/80';
       default:
         return 'bg-black/70';
     }
@@ -217,7 +217,7 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
                     cx="12"
                     cy="12"
                     r="10"
-                    stroke="url(#gradient)"
+                    stroke={`url(#gradient-${notification.id})`}
                     strokeWidth="2"
                     fill="none"
                     strokeDasharray={`${2 * Math.PI * 10}`}
@@ -225,17 +225,17 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
                     className="transition-all duration-100"
                   />
                   <defs>
-                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" className={cn(
-                        notification.type === 'success' ? 'stop-color-green-500' :
-                        notification.type === 'error' ? 'stop-color-red-500' :
-                        notification.type === 'info' ? 'stop-color-blue-500' : 'stop-color-gray-500'
-                      )} />
-                      <stop offset="100%" className={cn(
-                        notification.type === 'success' ? 'stop-color-green-400' :
-                        notification.type === 'error' ? 'stop-color-red-400' :
-                        notification.type === 'info' ? 'stop-color-blue-400' : 'stop-color-gray-400'
-                      )} />
+                    <linearGradient id={`gradient-${notification.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor={
+                        notification.type === 'success' ? '#22c55e' :
+                        notification.type === 'error' ? '#ef4444' :
+                        notification.type === 'info' ? '#3b82f6' : '#6b7280'
+                      } />
+                      <stop offset="100%" stopColor={
+                        notification.type === 'success' ? '#16a34a' :
+                        notification.type === 'error' ? '#dc2626' :
+                        notification.type === 'info' ? '#2563eb' : '#4b5563'
+                      } />
                     </linearGradient>
                   </defs>
                 </svg>

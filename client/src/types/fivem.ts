@@ -47,7 +47,9 @@ export interface UISettings {
   notificationGradientBg: boolean;
   progressBarStyle: 'horizontal' | 'circular';
   textUIBackground: 'transparent' | 'semi-transparent';
-  textUIStyle: 'default' | 'minimal' | 'modern' | 'gaming';
+  textUIStyle: 'default' | 'minimal' | 'modern' | 'gaming' | 'circular';
+  contextMenuStyle: 'default' | 'minimal' | 'rounded';
+  contextMenuBackground: 'default' | 'transparent';
 }
 
 export interface FiveMEventData {

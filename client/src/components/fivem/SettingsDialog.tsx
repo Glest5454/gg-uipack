@@ -47,6 +47,8 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
       progressBarStyle: 'horizontal',
       textUIBackground: 'semi-transparent',
       textUIStyle: 'default',
+      contextMenuStyle: 'default',
+      contextMenuBackground: 'default',
     };
     setLocalSettings(defaultSettings);
   };
@@ -291,6 +293,68 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
                     data-testid="textui-style-gaming"
                   >
                     Gaming
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIStyle: 'circular' }))}
+                    className={getPositionButtonClass(localSettings.textUIStyle, 'circular')}
+                    data-testid="textui-style-circular"
+                  >
+                    Circular
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Context Menu Settings */}
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <SettingsIcon className="text-primary mr-2 h-5 w-5" />
+              Context Menu Settings
+            </h4>
+            <div className="space-y-4">
+              <div>
+                <span className="text-white/80 text-sm block mb-2">Style</span>
+                <div className="grid grid-cols-3 gap-2">
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, contextMenuStyle: 'default' }))}
+                    className={getPositionButtonClass(localSettings.contextMenuStyle, 'default')}
+                    data-testid="context-style-default"
+                  >
+                    Default
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, contextMenuStyle: 'minimal' }))}
+                    className={getPositionButtonClass(localSettings.contextMenuStyle, 'minimal')}
+                    data-testid="context-style-minimal"
+                  >
+                    Minimal
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, contextMenuStyle: 'rounded' }))}
+                    className={getPositionButtonClass(localSettings.contextMenuStyle, 'rounded')}
+                    data-testid="context-style-rounded"
+                  >
+                    Rounded
+                  </button>
+                </div>
+              </div>
+              <div>
+                <span className="text-white/80 text-sm block mb-2">Background</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, contextMenuBackground: 'default' }))}
+                    className={getPositionButtonClass(localSettings.contextMenuBackground, 'default')}
+                    data-testid="context-bg-default"
+                  >
+                    Default
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, contextMenuBackground: 'transparent' }))}
+                    className={getPositionButtonClass(localSettings.contextMenuBackground, 'transparent')}
+                    data-testid="context-bg-transparent"
+                  >
+                    Transparent
                   </button>
                 </div>
               </div>
