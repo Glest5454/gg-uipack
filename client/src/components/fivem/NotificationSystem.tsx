@@ -9,6 +9,8 @@ interface Notification extends NotificationOptions {
   timestamp: number;
   isVisible: boolean;
   isExpanded: boolean;
+  duration: number;
+  startTime: number;
 }
 
 interface NotificationSystemProps {
@@ -17,16 +19,28 @@ interface NotificationSystemProps {
 
 export function NotificationSystem({ settings }: NotificationSystemProps) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [currentTime, setCurrentTime] = useState(Date.now());
   const { onNotify } = useFiveMEvents();
+
+  // Update current time for progress calculation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 100);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const cleanup = onNotify((data: NotificationOptions) => {
+      const duration = 5000; // 5 seconds
       const notification: Notification = {
         ...data,
         id: Math.random().toString(36).substr(2, 9),
         timestamp: Date.now(),
         isVisible: false,
         isExpanded: false,
+        duration,
+        startTime: Date.now(),
       };
 
       setNotifications(prev => [notification, ...prev].slice(0, 5));
@@ -38,7 +52,7 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
         );
       }, 50);
 
-      // Auto remove after 5 seconds
+      // Auto remove after duration
       setTimeout(() => {
         setNotifications(prev => 
           prev.map(n => n.id === notification.id ? { ...n, isVisible: false } : n)
@@ -47,7 +61,7 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
         setTimeout(() => {
           setNotifications(prev => prev.filter(n => n.id !== notification.id));
         }, 400);
-      }, 5000);
+      }, duration);
     });
 
     return cleanup;
@@ -70,16 +84,50 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
   };
 
   const getIcon = (type: string) => {
+    const baseClass = "h-4 w-4 drop-shadow-lg";
     switch (type) {
       case 'success':
-        return <CheckCircle className="h-4 w-4 text-white" />;
+        return <CheckCircle className={`${baseClass} text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.5)]`} />;
       case 'error':
-        return <XCircle className="h-4 w-4 text-white" />;
+        return <XCircle className={`${baseClass} text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]`} />;
       case 'info':
-        return <Info className="h-4 w-4 text-white" />;
+        return <Info className={`${baseClass} text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]`} />;
       default:
-        return <Bell className="h-4 w-4 text-white" />;
+        return <Bell className={`${baseClass} text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]`} />;
     }
+  };
+
+  const getProgressColor = (type: string) => {
+    switch (type) {
+      case 'success':
+        return 'from-green-500 to-green-400';
+      case 'error':
+        return 'from-red-500 to-red-400';
+      case 'info':
+        return 'from-blue-500 to-blue-400';
+      default:
+        return 'from-gray-500 to-gray-400';
+    }
+  };
+
+  const getGradientBg = (type: string) => {
+    if (!settings.notificationGradientBg) return '';
+    switch (type) {
+      case 'success':
+        return 'bg-gradient-to-r from-green-900/20 to-black/70';
+      case 'error':
+        return 'bg-gradient-to-r from-red-900/20 to-black/70';
+      case 'info':
+        return 'bg-gradient-to-r from-blue-900/20 to-black/70';
+      default:
+        return 'bg-black/70';
+    }
+  };
+
+  const calculateProgress = (notification: Notification) => {
+    const elapsed = currentTime - notification.startTime;
+    const progress = Math.min(elapsed / notification.duration, 1);
+    return progress * 100;
   };
 
   const formatNotificationTime = (timestamp: number) => {
@@ -132,7 +180,10 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
           data-testid={`notification-${notification.id}`}
         >
           <div
-            className="relative bg-black/70 backdrop-blur-lg border border-white/10 rounded-3xl p-3 shadow-lg"
+            className={cn(
+              "relative backdrop-blur-lg border border-white/10 rounded-3xl p-3 shadow-lg",
+              getGradientBg(notification.type) || "bg-black/70"
+            )}
             onMouseEnter={() => toggleExpanded(notification.id, true)}
             onMouseLeave={() => toggleExpanded(notification.id, false)}
           >
@@ -151,14 +202,51 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
                   </p>
                 </div>
               </div>
-              {/* Progress circle based on type */}
-              <div className="w-5 h-5 rounded-full flex items-center justify-center">
-                <div className={cn(
-                  "w-3 h-3 rounded-full",
-                  notification.type === 'success' ? 'bg-green-500' :
-                  notification.type === 'error' ? 'bg-red-500' :
-                  notification.type === 'info' ? 'bg-blue-500' : 'bg-gray-500'
-                )} />
+              {/* Progress circle based on time */}
+              <div className="relative w-6 h-6">
+                <svg className="w-6 h-6 -rotate-90" viewBox="0 0 24 24">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="url(#gradient)"
+                    strokeWidth="2"
+                    fill="none"
+                    strokeDasharray={`${2 * Math.PI * 10}`}
+                    strokeDashoffset={`${2 * Math.PI * 10 * (1 - calculateProgress(notification) / 100)}`}
+                    className="transition-all duration-100"
+                  />
+                  <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" className={cn(
+                        notification.type === 'success' ? 'stop-color-green-500' :
+                        notification.type === 'error' ? 'stop-color-red-500' :
+                        notification.type === 'info' ? 'stop-color-blue-500' : 'stop-color-gray-500'
+                      )} />
+                      <stop offset="100%" className={cn(
+                        notification.type === 'success' ? 'stop-color-green-400' :
+                        notification.type === 'error' ? 'stop-color-red-400' :
+                        notification.type === 'info' ? 'stop-color-blue-400' : 'stop-color-gray-400'
+                      )} />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className={cn(
+                    "w-2 h-2 rounded-full",
+                    notification.type === 'success' ? 'bg-green-500' :
+                    notification.type === 'error' ? 'bg-red-500' :
+                    notification.type === 'info' ? 'bg-blue-500' : 'bg-gray-500'
+                  )} />
+                </div>
               </div>
             </div>
 

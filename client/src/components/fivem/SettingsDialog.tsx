@@ -43,6 +43,10 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
       notificationPosition: 'top-right',
       textUIPosition: 'bottom-center',
       animationSpeed: 0.3,
+      notificationGradientBg: false,
+      progressBarStyle: 'horizontal',
+      textUIBackground: 'semi-transparent',
+      textUIStyle: 'default',
     };
     setLocalSettings(defaultSettings);
   };
@@ -180,6 +184,116 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
               >
                 Center Left
               </button>
+            </div>
+          </div>
+
+          {/* Notification Advanced Settings */}
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <Bell className="text-primary mr-2 h-5 w-5" />
+              Notification Settings
+            </h4>
+            <div className="flex items-center justify-between">
+              <span className="text-white/80 text-sm">Gradient Background</span>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, notificationGradientBg: !prev.notificationGradientBg }))}
+                className={cn(
+                  'w-12 h-6 rounded-full transition-all duration-300 flex items-center',
+                  localSettings.notificationGradientBg ? 'bg-primary' : 'bg-white/20'
+                )}
+                data-testid="notification-gradient-toggle"
+              >
+                <div className={cn(
+                  'w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300',
+                  localSettings.notificationGradientBg ? 'translate-x-6' : 'translate-x-0.5'
+                )} />
+              </button>
+            </div>
+          </div>
+
+          {/* Progress Bar Settings */}
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <Sparkles className="text-primary mr-2 h-5 w-5" />
+              Progress Bar Style
+            </h4>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, progressBarStyle: 'horizontal' }))}
+                className={getPositionButtonClass(localSettings.progressBarStyle, 'horizontal')}
+                data-testid="progress-style-horizontal"
+              >
+                Horizontal
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, progressBarStyle: 'circular' }))}
+                className={getPositionButtonClass(localSettings.progressBarStyle, 'circular')}
+                data-testid="progress-style-circular"
+              >
+                Circular
+              </button>
+            </div>
+          </div>
+
+          {/* Text UI Advanced Settings */}
+          <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h4 className="font-semibold text-white mb-4 flex items-center">
+              <Type className="text-primary mr-2 h-5 w-5" />
+              Text UI Advanced
+            </h4>
+            <div className="space-y-4">
+              <div>
+                <span className="text-white/80 text-sm block mb-2">Background</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIBackground: 'transparent' }))}
+                    className={getPositionButtonClass(localSettings.textUIBackground, 'transparent')}
+                    data-testid="textui-bg-transparent"
+                  >
+                    Transparent
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIBackground: 'semi-transparent' }))}
+                    className={getPositionButtonClass(localSettings.textUIBackground, 'semi-transparent')}
+                    data-testid="textui-bg-semi"
+                  >
+                    Semi-Transparent
+                  </button>
+                </div>
+              </div>
+              <div>
+                <span className="text-white/80 text-sm block mb-2">Style</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIStyle: 'default' }))}
+                    className={getPositionButtonClass(localSettings.textUIStyle, 'default')}
+                    data-testid="textui-style-default"
+                  >
+                    Default
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIStyle: 'minimal' }))}
+                    className={getPositionButtonClass(localSettings.textUIStyle, 'minimal')}
+                    data-testid="textui-style-minimal"
+                  >
+                    Minimal
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIStyle: 'modern' }))}
+                    className={getPositionButtonClass(localSettings.textUIStyle, 'modern')}
+                    data-testid="textui-style-modern"
+                  >
+                    Modern
+                  </button>
+                  <button
+                    onClick={() => setLocalSettings(prev => ({ ...prev, textUIStyle: 'gaming' }))}
+                    className={getPositionButtonClass(localSettings.textUIStyle, 'gaming')}
+                    data-testid="textui-style-gaming"
+                  >
+                    Gaming
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 

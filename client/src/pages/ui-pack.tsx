@@ -24,6 +24,10 @@ export default function UIPackPage() {
     notificationPosition: 'top-right',
     textUIPosition: 'bottom-center',
     animationSpeed: 0.3,
+    notificationGradientBg: false,
+    progressBarStyle: 'horizontal',
+    textUIBackground: 'semi-transparent',
+    textUIStyle: 'default',
   });
   const [showSettings, setShowSettings] = useState(false);
 

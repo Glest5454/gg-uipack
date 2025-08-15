@@ -44,6 +44,10 @@ export interface UISettings {
   notificationPosition: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'center-right' | 'center-left' | 'center';
   textUIPosition: 'top-center' | 'center' | 'bottom-center' | 'center-right' | 'center-left';
   animationSpeed: number;
+  notificationGradientBg: boolean;
+  progressBarStyle: 'horizontal' | 'circular';
+  textUIBackground: 'transparent' | 'semi-transparent';
+  textUIStyle: 'default' | 'minimal' | 'modern' | 'gaming';
 }
 
 export interface FiveMEventData {

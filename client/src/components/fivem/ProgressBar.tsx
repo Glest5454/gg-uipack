@@ -64,7 +64,7 @@ export function ProgressBar() {
     }
   };
 
-  const renderProgressDots = () => {
+  const renderHorizontalProgress = () => {
     const totalDots = 20;
     const filledDots = Math.floor((progress.percent / 100) * totalDots);
     
@@ -85,7 +85,74 @@ export function ProgressBar() {
     );
   };
 
+  const renderCircularProgress = () => {
+    const circumference = 2 * Math.PI * 45;
+    const strokeDashoffset = circumference - (progress.percent / 100) * circumference;
+
+    return (
+      <div className="flex items-center justify-center">
+        <div className="relative">
+          <svg className="w-32 h-32 -rotate-90" viewBox="0 0 100 100">
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              stroke="rgba(255,255,255,0.1)"
+              strokeWidth="4"
+              fill="transparent"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              stroke="url(#progressGradient)"
+              strokeWidth="4"
+              fill="transparent"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              strokeLinecap="round"
+              className="transition-all duration-300 ease-out"
+            />
+            <defs>
+              <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" className={cn(
+                  progress.color === 'success' ? 'stop-color-green-500' :
+                  progress.color === 'error' ? 'stop-color-red-500' :
+                  progress.color === 'warning' ? 'stop-color-yellow-500' :
+                  progress.color === 'info' ? 'stop-color-blue-500' : 'stop-color-primary'
+                )} />
+                <stop offset="100%" className={cn(
+                  progress.color === 'success' ? 'stop-color-green-400' :
+                  progress.color === 'error' ? 'stop-color-red-400' :
+                  progress.color === 'warning' ? 'stop-color-yellow-400' :
+                  progress.color === 'info' ? 'stop-color-blue-400' : 'stop-color-primary/80'
+                )} />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-white">{progress.percent}%</div>
+              <div className="text-sm text-white/70">{progress.label}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   if (!progress.visible) return null;
+
+  if (settings?.progressBarStyle === 'circular') {
+    return (
+      <div
+        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 animate-scale-in"
+        data-testid="progress-bar"
+      >
+        {renderCircularProgress()}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -96,7 +163,7 @@ export function ProgressBar() {
         {progress.label}
       </div>
       
-      {renderProgressDots()}
+      {renderHorizontalProgress()}
       
       <div className="text-sm text-white/70 text-center mt-3" data-testid="progress-percent">
         {progress.percent}%
