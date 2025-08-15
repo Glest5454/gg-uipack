@@ -89,7 +89,7 @@ export function ProgressBar() {
 
   return (
     <div
-      className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg p-6 min-w-80 animate-scale-in"
+      className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 bg-black/60 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg p-6 min-w-80 animate-scale-in"
       data-testid="progress-bar"
     >
       <div className="text-white font-medium mb-4 text-center" data-testid="progress-label">

@@ -78,7 +78,7 @@ export function AlertDialog() {
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
       data-testid="alert-overlay"
     >
-      <div className="bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-md w-full p-6 animate-scale-in">
+      <div className="bg-black/60 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-md w-full p-6 animate-scale-in">
         <div className="text-center mb-6">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center bg-white/10">
             <AlertTriangle className="text-white text-2xl h-8 w-8" />

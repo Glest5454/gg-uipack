@@ -88,7 +88,7 @@ export function ContextMenu() {
   return (
     <div
       ref={menuRef}
-      className="fixed z-50 bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg min-w-48 py-2 animate-scale-in"
+      className="fixed z-50 bg-black/60 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg min-w-48 py-2 animate-scale-in"
       style={{
         left: '50%',
         top: '50%',

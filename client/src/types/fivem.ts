@@ -18,7 +18,7 @@ export interface ContextMenuOptions {
 
 export interface TextUIOptions {
   text: string;
-  position?: 'top-center' | 'center' | 'bottom-center';
+  position?: 'top-center' | 'center' | 'bottom-center' | 'center-right' | 'center-left';
   color?: string;
 }
 
@@ -41,8 +41,8 @@ export interface AlertOptions {
 }
 
 export interface UISettings {
-  notificationPosition: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
-  textUIPosition: 'top-center' | 'center' | 'bottom-center';
+  notificationPosition: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'center-right' | 'center-left' | 'center';
+  textUIPosition: 'top-center' | 'center' | 'bottom-center' | 'center-right' | 'center-left';
   animationSpeed: number;
 }
 

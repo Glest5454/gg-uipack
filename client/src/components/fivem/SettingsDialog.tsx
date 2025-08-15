@@ -63,7 +63,7 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
       data-testid="settings-overlay"
     >
-      <div className="bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-2xl w-full p-6 animate-scale-in max-h-[80vh] overflow-y-auto">
+      <div className="bg-black/60 backdrop-blur-lg border border-white/10 rounded-3xl shadow-lg max-w-2xl w-full p-6 animate-scale-in max-h-[80vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-2xl font-semibold text-white flex items-center">
             <SettingsIcon className="text-primary mr-3 h-6 w-6" />
@@ -85,7 +85,7 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
               <Bell className="text-primary mr-2 h-5 w-5" />
               Notification Position
             </h4>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => setLocalSettings(prev => ({ ...prev, notificationPosition: 'top-right' }))}
                 className={getPositionButtonClass(localSettings.notificationPosition, 'top-right')}
@@ -113,6 +113,27 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
                 data-testid="notification-pos-bottom-left"
               >
                 Bottom Left
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, notificationPosition: 'center-right' }))}
+                className={getPositionButtonClass(localSettings.notificationPosition, 'center-right')}
+                data-testid="notification-pos-center-right"
+              >
+                Center Right
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, notificationPosition: 'center-left' }))}
+                className={getPositionButtonClass(localSettings.notificationPosition, 'center-left')}
+                data-testid="notification-pos-center-left"
+              >
+                Center Left
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, notificationPosition: 'center' }))}
+                className={getPositionButtonClass(localSettings.notificationPosition, 'center')}
+                data-testid="notification-pos-center"
+              >
+                Center
               </button>
             </div>
           </div>
@@ -144,6 +165,20 @@ export function SettingsDialog({ isOpen, onClose, settings, onSettingsChange }: 
                 data-testid="textui-pos-bottom-center"
               >
                 Bottom Center
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, textUIPosition: 'center-right' }))}
+                className={getPositionButtonClass(localSettings.textUIPosition, 'center-right')}
+                data-testid="textui-pos-center-right"
+              >
+                Center Right
+              </button>
+              <button
+                onClick={() => setLocalSettings(prev => ({ ...prev, textUIPosition: 'center-left' }))}
+                className={getPositionButtonClass(localSettings.textUIPosition, 'center-left')}
+                data-testid="textui-pos-center-left"
+              >
+                Center Left
               </button>
             </div>
           </div>

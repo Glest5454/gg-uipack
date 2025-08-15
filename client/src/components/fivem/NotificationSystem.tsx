@@ -103,6 +103,12 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
         return 'bottom-6 right-6';
       case 'bottom-left':
         return 'bottom-6 left-6';
+      case 'center-right':
+        return 'top-1/2 right-6 transform -translate-y-1/2';
+      case 'center-left':
+        return 'top-1/2 left-6 transform -translate-y-1/2';
+      case 'center':
+        return 'top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2';
       default:
         return 'top-6 right-6';
     }
@@ -126,7 +132,7 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
           data-testid={`notification-${notification.id}`}
         >
           <div
-            className="relative bg-black/90 backdrop-blur-lg border border-white/10 rounded-3xl p-3 shadow-lg"
+            className="relative bg-black/70 backdrop-blur-lg border border-white/10 rounded-3xl p-3 shadow-lg"
             onMouseEnter={() => toggleExpanded(notification.id, true)}
             onMouseLeave={() => toggleExpanded(notification.id, false)}
           >
@@ -136,7 +142,7 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
                 <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
                   {getIcon(notification.type)}
                 </div>
-                <div>
+                <div className="flex-1">
                   <h4 className="font-semibold text-sm text-white" data-testid={`notification-title-${notification.id}`}>
                     {notification.title}
                   </h4>
@@ -145,13 +151,15 @@ export function NotificationSystem({ settings }: NotificationSystemProps) {
                   </p>
                 </div>
               </div>
-              <button
-                onClick={() => removeNotification(notification.id)}
-                className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition"
-                data-testid={`notification-close-${notification.id}`}
-              >
-                <X className="w-2.5 h-2.5 text-white" />
-              </button>
+              {/* Progress circle based on type */}
+              <div className="w-5 h-5 rounded-full flex items-center justify-center">
+                <div className={cn(
+                  "w-3 h-3 rounded-full",
+                  notification.type === 'success' ? 'bg-green-500' :
+                  notification.type === 'error' ? 'bg-red-500' :
+                  notification.type === 'info' ? 'bg-blue-500' : 'bg-gray-500'
+                )} />
+              </div>
             </div>
 
             {/* Message */}
